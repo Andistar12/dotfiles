@@ -118,7 +118,7 @@ for file in ~/.zshalias_*(N); do
 done
 
 # Startup with tmux
-if command -v tmux &> /dev/null && [ -z "$TMUX" ]; then
+if command -v tmux &> /dev/null && [ -z "$TMUX" ] && [ -z "$ZSH_EXECUTION_STRING" ] && [[ -o interactive ]] && [[ -t 1 ]]; then
     attach=$(tmux ls -F '#{session_name}|#{?session_attached,attached,not attached}' 3&>/dev/null | tail -n 1 | cut -d '|' -f1)
     tmux attach -t $attach 2> /dev/null || tmux
     exit
@@ -155,3 +155,7 @@ fi
 # Set TZ
 export TZ="America/Los_Angeles"
 
+# NVM
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
